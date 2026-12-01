@@ -1,8 +1,8 @@
 # SMS Spam Message Classifier
 Machine Learning and Natural Language Processing Project
 
-Author: Avani Shalik Gawande
-Institution: Indian Institute of Technology Bombay
+**Author:** Avani Shalik Gawande  
+**Institution:** Indian Institute of Technology Bombay
 
 ## 1. Project Overview
 
@@ -20,34 +20,36 @@ Two classification algorithms are implemented and compared:
 The objective is to compare their classification performance and understand their effectiveness in detecting spam messages.
 
 ## 2. Dataset Description
+**Dataset:** SMS Spam Collection  
+**Source:** UCI Machine Learning Repository
 
-Dataset: SMS Spam Collection
-Source: UCI Machine Learning Repository
-
-Attribute	Description
-Total messages	5,572
-Ham messages	4,825
-Spam messages	747
-Classification type	Binary classification
+| Attribute | Description |
+|---|---|
+| Total messages | 5,572 |
+| Ham messages | 4,825 |
+| Spam messages | 747 |
+| Classification type | Binary classification |
 
 The dataset contains SMS messages labelled as either spam or ham.
 
 ## 3. Technologies and Libraries
-Python
-Pandas
-Scikit-learn
-TF-IDF (Term Frequency–Inverse Document Frequency)
-Multinomial Naive Bayes
-Logistic Regression
-## 4. Methodology
-
-The project follows these steps:
 - Python
 - Pandas
 - Scikit-learn
-- TF-IDF (Term Frequency–Inverse Document Frequency)
+- TF-IDF
 - Multinomial Naive Bayes
 - Logistic Regression
+## 4. Methodology
+
+The project follows these steps:
+
+1. Loading and inspecting the SMS dataset.
+2. Exploring the distribution of spam and legitimate messages.
+3. Preparing text data for machine learning.
+4. Converting text messages into numerical features using TF-IDF.
+5. Splitting the dataset into training and testing sets.
+6. Training Multinomial Naive Bayes and Logistic Regression models.
+7. Evaluating and comparing model performance.
 
 ## 5. Model Training and Comparison
 
@@ -68,7 +70,6 @@ A supervised learning algorithm used to predict the probability of a message bel
 | Multinomial Naive Bayes | 97.04% |
 | Logistic Regression | 96.77% |
 
-
 Observation:
 
 Multinomial Naive Bayes achieved a slightly higher accuracy than Logistic Regression in this experiment.
@@ -83,6 +84,7 @@ Multinomial Naive Bayes achieved the following spam-classification results:
 | Recall (Spam) | 78% |
 | F1-score (Spam) | 88% |
 
+These results are reported for Multinomial Naive Bayes. Logistic Regression metrics should also be included for a complete comparison.
 
 Interpretation:
 Precision measures how many messages predicted as spam were actually spam.
@@ -108,6 +110,7 @@ The evaluation also highlights the importance of considering precision, recall a
 - Perform cross-validation.
 - Investigate methods for reducing false negatives.
 
+
 ## 10. Installation and Execution
 
 ### Install dependencies
@@ -120,13 +123,14 @@ pip install -r requirements.txt
 
 Download the SMS Spam Collection dataset from the UCI Machine Learning Repository.
 
-Place the `SMSSpamCollection` file in the project directory.
+Place `SMSSpamCollection` in the project directory.
 
 ### Run the project
 
 ```bash
 python spam_classifier.py
 ```
+
 
 
 Download the dataset
@@ -140,6 +144,7 @@ bash
 python spam_classifier.py
 
 
+
 ## 11. Project Structure
 
 ```text
@@ -147,14 +152,18 @@ spam-message-classifier/
 │
 ├── README.md
 ├── spam_classifier.py
-├── SMSSpamCollection
 └── requirements.txt
 ```
 
 
+## 12. Author
+
+**Avani Shalik Gawande**  
+Electrical Engineering Undergraduate  
+Indian Institute of Technology Bombay
+
+---
+
+*An educational machine learning project exploring text classification and spam detection using Python and Natural Language Processing.*
 
 
-**Author:** Avani Shalik Gawande  
-**Institution:** Indian Institute of Technology Bombay
-
-An educational machine learning project exploring text classification and spam detection using Python and Natural Language Processing.
