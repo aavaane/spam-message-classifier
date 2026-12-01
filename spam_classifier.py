@@ -1,6 +1,7 @@
 
 import pandas as pd
-
+import matplotlib.pyplot as plt
+import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
@@ -94,7 +95,49 @@ print("\n===== MODEL COMPARISON =====")
 print(f"Naive Bayes Accuracy: {nb_accuracy:.4f}")
 print(f"Logistic Regression Accuracy: {lr_accuracy:.4f}")
 
-# 10. TEST CUSTOM MESSAGES
+# 10. GENERATE CONFUSION MATRICES
+
+# Naive Bayes Confusion Matrix
+nb_cm = confusion_matrix(y_test, nb_predictions)
+
+plt.figure(figsize=(6, 5))
+sns.heatmap(
+    nb_cm,
+    annot=True,
+    fmt="d",
+    cmap="Blues",
+    xticklabels=["Ham", "Spam"],
+    yticklabels=["Ham", "Spam"]
+)
+
+plt.title("Naive Bayes Confusion Matrix")
+plt.xlabel("Predicted Label")
+plt.ylabel("Actual Label")
+plt.tight_layout()
+plt.savefig("naive_bayes_confusion_matrix.png", dpi=300)
+plt.show()
+
+# Logistic Regression Confusion Matrix
+lr_cm = confusion_matrix(y_test, lr_predictions)
+
+plt.figure(figsize=(6, 5))
+sns.heatmap(
+    lr_cm,
+    annot=True,
+    fmt="d",
+    cmap="Greens",
+    xticklabels=["Ham", "Spam"],
+    yticklabels=["Ham", "Spam"]
+)
+
+plt.title("Logistic Regression Confusion Matrix")
+plt.xlabel("Predicted Label")
+plt.ylabel("Actual Label")
+plt.tight_layout()
+plt.savefig("logistic_regression_confusion_matrix.png", dpi=300)
+plt.show()
+
+# 11. TEST CUSTOM MESSAGES
 sample_messages = [
     "Congratulations! You won a free prize. Call now!",
     "Hey, are we meeting for lunch today?",
